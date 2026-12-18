@@ -6,6 +6,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Services\FraisService;
+use App\Services\FraisHFService;
 use App\Models\Frais;
 use App\Models\Etat;
 
@@ -17,6 +18,12 @@ class FraisController extends Controller
             $service = new FraisService();
             $id_visiteur = session('id_visiteur');
             $fiches = $service->getListFrais($id_visiteur);
+
+            $serviceHF = new FraisHFService();
+            foreach ($fiches as $frais) {
+                $frais->montantsaisi = number_format($serviceHF->getTotalHF($frais->id_frais), 2, '.', '');
+            }
+
             return view('listFrais', compact('fiches'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));

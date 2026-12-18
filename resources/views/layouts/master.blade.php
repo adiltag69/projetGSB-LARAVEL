@@ -5,6 +5,7 @@
     <title>GSB Frais</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/gsb.css') }}">
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
 </head>

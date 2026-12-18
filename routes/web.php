@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VisiteurController;
 use App\Http\Controllers\FraisController;
+use App\Http\Controllers\FraisHFController;
 
 Route::get('/', function () {
     return view('home');
@@ -17,3 +18,9 @@ Route::get('/ajouterFrais', [FraisController::class, 'addFrais']);
 Route::get('/editerFrais/{id}', [FraisController::class, 'editFrais']);
 Route::post('/validerFrais', [FraisController::class, 'validFrais']);
 Route::get('/supprimerFrais/{id}', [FraisController::class, 'removeFrais']);
+
+Route::get('/listerFraisHF/{id}', [FraisHFController::class, 'listFraisHF'])->name('listFraisHF');
+Route::get('/ajouterFraisHF/{id}', [FraisHFController::class, 'addFraisHF'])->name('addFraisHF');
+Route::get('/editerFraisHF/{idHF}', [FraisHFController::class, 'editFraisHF'])->name('editFraisHF');
+Route::post('/validerFraisHF', [FraisHFController::class, 'validFraisHF'])->name('validFraisHF');
+Route::get('/supprimerFraisHF/{idHF}', [FraisHFController::class, 'removeFraisHF'])->name('removeFraisHF');

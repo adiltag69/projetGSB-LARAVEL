@@ -21,7 +21,7 @@
                 <td>{{ $frais->anneemois }}</td>
                 <td>{{ $frais->titre }}</td>
                 <td>{{ $frais->datemodification }}</td>
-                <td></td>
+                <td>{{ $frais->montantsaisi }}</td>
                 <td>{{ $frais->nbjustificatifs }}</td>
                 <td>{{ $frais->montantvalide }}</td>
                 <td>{{ $frais->lib_etat }}</td>
